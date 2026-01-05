@@ -37,7 +37,7 @@ const createMeasurement = async (req, res) => {
             });
         }
 
-        if (currentUser.role === "patient" && currentUser.userId !== userId) {
+        if (currentUser.role === "patient" && currentUser._id !== userId) {
             return res.status(403).json({
                 success: false,
                 message: "Başka bir hastanın ölçümünü giremezsiniz"
@@ -239,7 +239,7 @@ const deleteMeasurement = async (req, res) => {
         // Sadece oluşturan kişi silebilir
         const canDelete =
             (currentUser.role === "doctor" && measurement.doctorId?.toString() === currentUser.userId) ||
-            (currentUser.role === "patient" && measurement.userId.toString() === currentUser.userId && measurement.enteredBy === "patient");
+            (currentUser.role === "patient" && measurement.userId.toString() === currentUser._id && measurement.enteredBy === "patient");
 
         if (!canDelete) {
             return res.status(403).json({

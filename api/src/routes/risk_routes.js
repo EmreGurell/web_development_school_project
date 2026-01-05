@@ -4,7 +4,7 @@ const router = express.Router();
 const {
     generateRisk,
     getRisk,
-    generateAiAdvice, getAiRiskAdvice,
+     getAiRiskAdvice,
 } = require("../controllers/risk_controller");
 
 const authMiddleware = require("../middlewares/auth_middleware");

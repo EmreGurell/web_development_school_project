@@ -158,7 +158,6 @@ export default function MeasurementsTable() {
         onDelete: {
           enabled: true,
           customHandler: handleDelete,
-          // Sadece hasta tarafından oluşturulan ölçümler için silme butonu göster
           showIf: (measurement) => measurement.enteredBy === "patient",
         },
       }}

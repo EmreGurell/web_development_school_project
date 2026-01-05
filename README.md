@@ -2,7 +2,7 @@
 
 Modern sağlık yönetim platformu - SDG 3 Sağlık & Kaliteli Yaşam odaklı
 
-## 🚀 Teknolojiler
+##  Teknolojiler
 
 ### Frontend
 - **Next.js 16** - React framework
@@ -18,7 +18,7 @@ Modern sağlık yönetim platformu - SDG 3 Sağlık & Kaliteli Yaşam odaklı
 - **OpenAI API** - AI risk analysis
 - **Nodemailer** - Email service
 
-## 📁 Proje Yapısı
+## Proje Yapısı
 
 ```
 ├── src/                    # Frontend (Next.js)
@@ -35,47 +35,46 @@ Modern sağlık yönetim platformu - SDG 3 Sağlık & Kaliteli Yaşam odaklı
 └── public/               # Static files
 ```
 
-## 🔧 Kurulum
+##  Kurulum
 
 ### Gereksinimler
 - Node.js 18+
 - MongoDB (local veya Atlas)
 - npm veya yarn
 
-### Local Development
 
-1. **Repository'yi klonlayın:**
-```bash
-git clone https://github.com/KULLANICI_ADI/REPO_ADI.git
-cd web_proje
-```
 
-2. **Frontend dependencies:**
-```bash
-npm install
-```
 
-3. **Backend dependencies:**
-```bash
-cd api
-npm install
-cd ..
-```
 
 4. **Environment variables:**
 
-Frontend için `.env.local` oluşturun:
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5000/
+Frontend için `.env.example` dosyasını `.env.local` olarak kopyalayın:
+```bash
+# Windows (PowerShell)
+Copy-Item .env.example .env.local
+
+# Linux/Mac
+cp .env.example .env.local
 ```
 
-Backend için `api/.env` oluşturun:
-```env
-MONGO_DB_URI=mongodb://localhost:27017/healthcare
-JWT_SECRET=your-secret-key
-FRONTEND_URL=http://localhost:3000
-PORT=5000
+Backend için `api/.env.example` dosyasını `api/.env` olarak kopyalayın:
+```bash
+# Windows (PowerShell)
+cd api
+Copy-Item .env.example .env
+cd ..
+
+# Linux/Mac
+cd api
+cp .env.example .env
+cd ..
 ```
+
+**Önemli:** `.env` dosyalarını düzenleyerek kendi değerlerinizi girin:
+- `MONGO_DB_URI`: MongoDB bağlantı string'iniz (local veya MongoDB Atlas)
+- `JWT_SECRET`: Güvenli bir random string (örnek: `openssl rand -base64 32`)
+- `OPENAI_API_KEY`: OpenAI API anahtarınız (https://platform.openai.com/api-keys)
+- `EMAIL_USER` ve `EMAIL_PASSWORD`: Email servisi için (opsiyonel - şifre sıfırlama özelliği için)
 
 5. **MongoDB'yi başlatın:**
 ```bash
@@ -100,54 +99,35 @@ npm run dev
 - Frontend: http://localhost:3000
 - Backend: http://localhost:5000
 
-## 📊 Özellikler
+##  Sisteme Giriş
 
-- ✅ Kullanıcı authentication (JWT)
-- ✅ Hasta dashboard'u
-- ✅ Ölçüm kayıtları (tansiyon, kan şekeri, nabız, vb.)
-- ✅ Tanı kayıtları
-- ✅ AI destekli risk analizi
-- ✅ Türkiye haritası üzerinde istatistikler
-- ✅ Responsive design
-- ✅ Dark mode desteği
 
-## 🧪 Test Verisi Oluşturma
 
-Dummy data oluşturmak için:
 
-```bash
-cd api
-node src/scripts/createUserAndSeedData.js
-```
 
-**Test Hesabı:**
-- Email: `test@hasta.com`
-- Şifre: `12345678`
+### Giriş Bilgileri
 
-## 📝 Deployment
+Test hesabı ile sisteme giriş yapabilirsiniz:
 
-Detaylı deployment kılavuzu için `GITHUB_DEPLOY.md` dosyasına bakın.
+- **Email:** `test@hasta.com`
+- **Şifre:** `12345678`
 
-### Hızlı Özet:
-1. Frontend → Vercel
-2. Backend → Railway.app (önerilen) veya Render.com
-3. Database → MongoDB Atlas
+Giriş yaptıktan sonra hasta dashboard'una erişebilir, ölçüm kayıtlarını görüntüleyebilir, risk analizi yapabilir ve diğer özellikleri kullanabilirsiniz.
 
-## 🔐 Güvenlik
+##  Özellikler
+
+-  Kullanıcı authentication (JWT)
+-  Hasta dashboard'u
+-  Ölçüm kayıtları (tansiyon, kan şekeri, nabız, vb.)
+-  Tanı kayıtları
+-  AI destekli risk analizi
+-  Türkiye haritası üzerinde istatistikler
+-  Responsive design
+
+##  Güvenlik
 
 - Passwords bcrypt ile hash'lenir
 - JWT token authentication
 - CORS yapılandırması
 - Environment variables ile secret yönetimi
 
-## 📄 Lisans
-
-Bu proje eğitim amaçlıdır.
-
-## 👥 Katkıda Bulunanlar
-
-- Proje geliştirme ekibi
-
-## 📞 İletişim
-
-Sorularınız için issue açabilirsiniz.

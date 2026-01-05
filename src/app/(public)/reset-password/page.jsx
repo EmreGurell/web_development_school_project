@@ -5,7 +5,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { toast } from "sonner";
 import { Lock, CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -27,7 +33,9 @@ export default function ResetPasswordPage() {
     setError("");
 
     if (!token) {
-      setError("Geçersiz veya eksik token. Lütfen e-postanızdaki bağlantıyı kullanın.");
+      setError(
+        "Geçersiz veya eksik token. Lütfen e-postanızdaki bağlantıyı kullanın."
+      );
       return;
     }
 
@@ -70,7 +78,6 @@ export default function ResetPasswordPage() {
       setSuccess(true);
       toast.success("Şifreniz başarıyla güncellendi!");
 
-      // 3 saniye sonra login sayfasına yönlendir
       setTimeout(() => {
         router.push("/login");
       }, 3000);
@@ -97,7 +104,8 @@ export default function ResetPasswordPage() {
                 Şifre Başarıyla Güncellendi!
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
-                Şifreniz başarıyla güncellendi. 3 saniye sonra giriş sayfasına yönlendirileceksiniz.
+                Şifreniz başarıyla güncellendi. 3 saniye sonra giriş sayfasına
+                yönlendirileceksiniz.
               </p>
               <Button
                 onClick={() => router.push("/login")}
@@ -158,7 +166,9 @@ export default function ResetPasswordPage() {
             {error && (
               <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
                 <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0" />
-                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  {error}
+                </p>
               </div>
             )}
 
@@ -186,4 +196,3 @@ export default function ResetPasswordPage() {
     </div>
   );
 }
-

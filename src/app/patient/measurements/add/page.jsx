@@ -74,7 +74,7 @@ export default function AddMeasurement() {
         requestBody.symptoms = formData.symptoms;
       }
 
-      const res = await fetch(`${API_URL}measurement/add`, {
+      const res = await fetch(`${API_URL}measurements/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -118,7 +118,6 @@ export default function AddMeasurement() {
 
       toast.success("Ölçüm başarıyla eklendi!");
 
-      // Formu temizle
       setFormData({
         type: "",
         value: "",
@@ -127,8 +126,7 @@ export default function AddMeasurement() {
       });
       setSymptomInput("");
 
-      // Dashboard'a yönlendir
-      router.push("/patient/dashboard");
+      router.push("/patient/measurements");
     } catch (error) {
       console.error("Ölçüm ekleme hatası:", error);
       toast.error(

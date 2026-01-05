@@ -92,17 +92,14 @@ const getAiRiskAdvice = async (req, res) => {
   try {
     const userId = req.user._id;
 
-    // 🔹 Ölçümler
     const measurements = await Measurement.find({ userId })
       .sort({ createdAt: -1 })
       .limit(30);
 
-    // 🔹 Risk
     const risk = await RiskAssessment.findOne({ userId }).sort({
       createdAt: -1,
     });
 
-    // 🔹 Teşhis
     const diagnosis = await Diagnosis.findOne({ userId }).sort({
       createdAt: -1,
     });
@@ -116,7 +113,6 @@ const getAiRiskAdvice = async (req, res) => {
       });
     }
 
-    // Ölçümleri tip bazında grupla
     const measurementsByType = {};
     measurements.forEach((m) => {
       if (!measurementsByType[m.type]) {
@@ -129,7 +125,6 @@ const getAiRiskAdvice = async (req, res) => {
       });
     });
 
-    // Teşhis bilgilerini formatla
     const diagnosisInfo = diagnosis
       ? {
           diseases: diagnosis.diseases?.join(", ") || "Bilinmiyor",
@@ -202,7 +197,6 @@ Lütfen bu verilere göre JSON formatında risk analizi döndür.
 
     const aiText = completion.choices[0].message.content.trim();
 
-    // JSON parse güvenliği - markdown code block'ları temizle
     let cleanedText = aiText;
     if (cleanedText.startsWith("```json")) {
       cleanedText = cleanedText
@@ -217,7 +211,6 @@ Lütfen bu verilere göre JSON formatında risk analizi döndür.
       aiResult = JSON.parse(cleanedText);
     } catch (parseError) {
       logger.error("AI JSON parse hatası:", parseError, "Raw text:", aiText);
-      // Fallback response
       aiResult = {
         title: "Risk Analizi",
         summary: "AI analiz tamamlanamadı, lütfen tekrar deneyin.",
